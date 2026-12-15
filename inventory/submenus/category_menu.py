@@ -18,8 +18,18 @@ def category_menu():
         
         match opc:
             case "1":
-                new_name = input("\nIngrese el nombre de la categoria que desea agregar: ") #Falta validar str!!
-                create_category(new_name)
+                new_name = input("\nIngrese el nombre de la categoria que desea agregar: ")
+                new_name = new_name.strip()
+                
+                if not new_name or not all(word.isalpha() for word in new_name.split()):
+                    print("Debe ingresar un nombre alfabetico válido.")
+                else:
+                    resultado = create_category(new_name)
+                    if resultado:
+                        print("Categoria creada correctamente.")
+                    else:
+                        print("La categoría ya existe.")
+                
             
             case "2":
                 # Me traigo el dict de services
@@ -35,11 +45,14 @@ def category_menu():
                         
             case "3":
                 pass
+            
             case "4":
                 pass
+            
             case "0":
                 print('Regresando al menu principal...')
                 break
+            
             case _:
                 print("Opcion inválida. Intente nuevamente!")
                 

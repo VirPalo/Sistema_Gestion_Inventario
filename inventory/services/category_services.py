@@ -8,16 +8,20 @@ from inventory.entities.category import Category
 categories = {}
 
 def create_category(new_name):
-    """Crea una nueva categoria
+    """Crea una nueva categoría, validando que no exista ya en el diccionario.
 
     Args:
-        new_name (string): Nuevo nombre de la nueva categoria
+        new_name (string): Nombre de la nueva categoria
+
+    Returns:
+        bool: Devuelve FALSE si la categoría ya existe en el dict y TRUE si la categoría se creó exitosamente.
     """
-    if any(category.name.lower() == new_name.lower() for category in categories.values()): #Valido que no exista ya en el diccionario
-        print("La categoria ya existe.")
-    else:
-        category = Category(max(categories.keys(), default=0) + 1, new_name) # Creo el objeto category
-        categories[category.category_id] = category # Lo agrego al diccionario
+    if category_exists(new_name): #Valido que no exista ya en el diccionario
+        return False
+    
+    category = Category(max(categories.keys(), default=0) + 1, new_name) # Creo el objeto category
+    categories[category.category_id] = category # Lo agrego al diccionario
+    return True
     
 
 def list_categories():    
@@ -27,4 +31,14 @@ def list_categories():
         dict: Diccionario de categorias
     """
     return copy.deepcopy(categories)
+
+def category_exists(new_name):
+    """Valida que el nombre no exista en el dict
+
+    Args:
+        new_name (string): Nombre de categoria
+    Returns:
+        bool: Devuelve FALSE si no existe el nombre dentro del diccionario de categorias y devuelve TRUE si ya existe.
+    """
+    return any(category.name.lower() == new_name.lower() for category in categories.values())
 
