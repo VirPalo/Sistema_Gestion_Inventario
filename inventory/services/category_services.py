@@ -32,13 +32,13 @@ def list_categories():
     """
     return copy.deepcopy(categories)
 
-def category_exists(new_name):
+def category_exists(name_to_check):
     """Valida que el nombre no exista en el dict
 
     Args:
-        new_name (string): Nombre de categoria
+        name_to_check (string): Nombre de categoria
     Returns:
         bool: Devuelve FALSE si no existe el nombre dentro del diccionario de categorias y devuelve TRUE si ya existe.
     """
-    return any(category.name.lower() == new_name.lower() for category in categories.values())
+    return any(category.name.lower() == name_to_check.lower() for category in categories.values())
 
