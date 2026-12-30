@@ -1,4 +1,4 @@
-from inventory.services.category_services import create_category, list_categories
+from inventory.services.category_services import create_category, list_categories, edit_category
 
 # --------------- Funciones auxiliares -------------
 def print_categories():
@@ -20,7 +20,40 @@ def print_categories():
     for k, v in categories_copy.items():
         print(f'{k} - {v.name}')
     return True
-        
+
+def ask_category_id():
+    """Pide un id de categoria y lo valida.
+
+    Returns:
+        int: Devuelve un int correspondiente al ID o devuelve None.
+    """
+    while True:
+        try:
+            category_id_to_edit = int(input("\nIngrese el ID que desea editar: "))
+            return category_id_to_edit                    
+        except ValueError:
+            print("ID ingresado incorrectamente.")
+            if ask_retry():
+                continue
+            else:
+                return None
+                    
+def ask_retry():
+    """Pregunta y confirma o no si desea seguir intentando el ingreso de un dato.
+
+    Returns:
+        bool: Devuelve True si desea intentar otra vez o False si no.
+    """
+    while True:
+        opt = input("Desea intentar otra vez? S/N\n").lower().strip()
+        if opt.lower().strip() == "n":
+            return False         
+        elif opt.lower().strip() == "s":
+            return True
+        else:
+            print("Opción invalida. Su respuesta debe ser S o N.")   
+            
+                     
 # --------------- Funcion Menu Categoria - CRUD ---------
 def category_menu():
     while True:
@@ -58,22 +91,14 @@ def category_menu():
                 if not print_categories():
                     continue
                                 
-                # Segundo, pido que ingrese por teclado el id de la lista que desea editar
-                # VER ESTE PUNTO. SIN TERMINAR. CONTINUAR DESDE ACA.
-                while True:
-                    try:
-                        category_id_to_edit = int(input("\nIngrese el ID que desea editar: "))
-                        break                    
-                    except ValueError:
-                        print("ID ingresado incorrectamente.")
-                        opt = input("Desea intentar otra vez? S/N")
-                        if opt.lower() == "n":
-                            break
-                        
-                        
-                # Tercero, llamo a services
+                # Segundo, llamo a la funcion que pide el id de la lista que desea editar
+                category_id_to_edit = ask_category_id()
+                                
+                # Tercero, edito la categoria con la funcion de services, excepto que el ID sea None
+                if category_id_to_edit is None:
+                    continue
+                edit_category(category_id_to_edit) #TO_DO en services
                 
-            
             case "4":
                 pass
             

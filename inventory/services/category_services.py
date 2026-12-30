@@ -42,3 +42,7 @@ def category_exists(name_to_check):
     """
     return any(category.name.lower() == name_to_check.lower() for category in categories.values())
 
+def edit_category(category_id_to_edit):
+    #TO_DO: Implementar
+    pass
+
